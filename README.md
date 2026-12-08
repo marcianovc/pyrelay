@@ -39,6 +39,18 @@ docker compose up -d blossom
 docker compose up -d nip96
 ```
 
+### Outbound Relay Gossip (Multi-Relay Sync)
+
+PyRelay can publish events to other relays for multi-relay sync. When an event is saved locally and broadcast to connected clients, it is also published to all configured outbound relays via persistent WebSocket connections with auto-reconnect.
+
+Configure outbound relays via the `OUTBOUND_RELAYS` environment variable (comma-separated list of WebSocket URLs):
+
+```bash
+OUTBOUND_RELAYS=wss://relay1.example.com,wss://relay2.example.com
+```
+
+The outbound relay client (`pyrelay/relay/outbound_relay_client.py`) maintains persistent connections to each outbound relay and publishes events using the Nostr protocol (`["EVENT", <event>]`). Connections are automatically re-established if they drop.
+
 **Environment variables** (in `.env`):
 
 ```bash
@@ -55,6 +67,11 @@ BLOSSOM_MAX_BLOB_SIZE=104857600
 NIP96_HOST=0.0.0.0
 NIP96_PORT=8003
 NIP96_PUBLIC_URL=
+
+# Outbound relays for gossip / multi-relay sync
+# Comma-separated list of WebSocket URLs to publish events to other relays
+# Example: OUTBOUND_RELAYS=wss://relay1.example.com,wss://relay2.example.com
+OUTBOUND_RELAYS=
 ```
 
 **Health checks**:
