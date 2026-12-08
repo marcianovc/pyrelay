@@ -1,6 +1,6 @@
 from os import environ
 from pathlib import Path
-from typing import Optional
+from typing import Optional, List
 
 try:
     from dotenv import load_dotenv
@@ -9,7 +9,7 @@ try:
 except ImportError:
     pass
 
-from pydantic import AnyUrl, BaseModel
+from pydantic import AnyUrl, BaseModel, validator
 
 
 class RelaySettings(BaseModel):
@@ -33,9 +33,6 @@ class RelaySettings(BaseModel):
     BLOSSOM_HOST: str = "0.0.0.0"
     BLOSSOM_PORT: int = 8002
     BLOSSOM_DATA_DIR: str = "blossom_data"
-    # Absolute public base URL used in blob descriptors and auth validation,
-    # for example https://blossom.example.com. When unset, it is derived from
-    # each request's Host header.
     BLOSSOM_PUBLIC_URL: Optional[str] = None
     BLOSSOM_MAX_BLOB_SIZE: int = 100 * 1024 * 1024
 
@@ -44,9 +41,16 @@ class RelaySettings(BaseModel):
     NIP96_PORT: int = 8003
     NIP96_PUBLIC_URL: Optional[str] = None
 
+    # Outbound relays for gossip / multi-relay sync
+    OUTBOUND_RELAYS: List[str] = []
+
+    @validator("OUTBOUND_RELAYS", pre=True)
+    def parse_outbound_relays(cls, v):
+        if isinstance(v, str):
+            if not v.strip():
+                return []
+            return [url.strip() for url in v.split(",") if url.strip()]
+        return v
+
 
 settings = RelaySettings.parse_obj(environ)
-
-# Outbound relays for gossip / multi-relay sync
-# List of WebSocket URLs to publish events to other relays
-OUTBOUND_RELAYS: list[str] = []
