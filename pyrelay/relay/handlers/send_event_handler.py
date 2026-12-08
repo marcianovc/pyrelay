@@ -33,6 +33,8 @@ async def send_event(uow: UnitOfWork, client: ClientSession, event: NostrEvent) 
 
         if msg.saved:
             await uow.subscriptions.broadcast(event)
+            # Publish to outbound relays for gossip / multi-relay sync
+            await publish_to_outbound(event)
 
 
 async def _save_event(repo: EventsRepository, event: NostrEvent) -> NostrCommandResults:
@@ -160,3 +162,5 @@ async def _handle_delete_event(repo: EventsRepository, event: NostrEvent):
 
     if to_delete:
         await repo.delete(list(to_delete))
+
+from pyrelay.relay.outbound_relay_client import publish_to_outbound

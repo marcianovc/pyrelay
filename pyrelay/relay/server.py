@@ -45,8 +45,9 @@ async def handler(websocket) -> None:
         client_session.close()
 
 
-if __name__ == "__main__":
-    event_loop = asyncio.get_event_loop()
+async def main() -> None:
+    # Start outbound relay client for gossip
+    await get_outbound_client()
 
     start_websocket_server = websockets.serve(
         handler,
@@ -54,6 +55,11 @@ if __name__ == "__main__":
         8001,
         process_request=process_request if nips_config.nip_11 else None,
     )
-    event_loop.run_until_complete(start_websocket_server)
+    await start_websocket_server
+    await asyncio.Event().wait()  # run forever
 
-    event_loop.run_forever()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+
+from pyrelay.relay.outbound_relay_client import get_outbound_client
