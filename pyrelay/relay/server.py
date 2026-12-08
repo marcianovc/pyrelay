@@ -10,6 +10,7 @@ from pyrelay.relay.client_session import ClientSession
 from pyrelay.relay.dispatcher import RelayDispatcher
 from pyrelay.relay.nip11 import process_request
 from pyrelay.relay.nip_config import nips_config
+from pyrelay.relay.outbound_relay_client import get_outbound_client
 
 logger = logging.getLogger(__name__)
 dispatcher = RelayDispatcher(uow_factory=get_uow_factory())
@@ -61,5 +62,3 @@ async def main() -> None:
 
 if __name__ == "__main__":
     asyncio.run(main())
-
-from pyrelay.relay.outbound_relay_client import get_outbound_client

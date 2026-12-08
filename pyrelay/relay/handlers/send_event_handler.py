@@ -15,6 +15,7 @@ from pyrelay.relay.nip40 import is_expired
 from pyrelay.relay.nip_config import nips_config
 from pyrelay.relay.relay_service import EventsRepository
 from pyrelay.relay.replaceable import DUPLICATE, handle_replaceable
+from pyrelay.relay.outbound_relay_client import publish_to_outbound
 from pyrelay.relay.unit_of_work import UnitOfWork
 from pyrelay.relay.vanish import handle_vanish
 
@@ -162,5 +163,3 @@ async def _handle_delete_event(repo: EventsRepository, event: NostrEvent):
 
     if to_delete:
         await repo.delete(list(to_delete))
-
-from pyrelay.relay.outbound_relay_client import publish_to_outbound
