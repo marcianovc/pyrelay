@@ -47,6 +47,6 @@ class RelaySettings(BaseModel):
 
 settings = RelaySettings.parse_obj(environ)
 
-    # Outbound relays for gossip / multi-relay sync
-    # List of WebSocket URLs to publish events to other relays
-    OUTBOUND_RELAYS: list[str] = []
+# Outbound relays for gossip / multi-relay sync
+# List of WebSocket URLs to publish events to other relays
+OUTBOUND_RELAYS: list[str] = []
