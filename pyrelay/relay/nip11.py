@@ -27,6 +27,7 @@ def supported_nips() -> list[int]:
         15: nips_config.nip_15,
         17: nips_config.nip_17,
         20: nips_config.nip_20,
+        29: nips_config.nip_29,
         33: nips_config.nip_33,
         40: nips_config.nip_40,
         42: nips_config.nip_42,
@@ -61,6 +62,9 @@ def relay_information_document() -> dict[str, Any]:
         "terms_of_service": settings.RELAY_TERMS_OF_SERVICE,
     }
     document.update({key: value for key, value in optional.items() if value})
+
+    if nips_config.nip_29:
+        document["nip29"] = {"subgroups": True}
 
     return document
 

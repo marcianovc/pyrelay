@@ -49,6 +49,26 @@ KINDS: dict[str, range | int] = {
     "BlossomServerList": 10063,  # BUD-03
     # NIP-03 OpenTimestamps Attestation
     "OpenTimestampsAttestation": 1040,  # nip 03
+    # NIP-29 Relay-based Groups - user management events
+    "GroupPutUser": 9000,  # nip 29
+    "GroupRemoveUser": 9001,  # nip 29
+    "GroupEditMetadata": 9002,  # nip 29
+    "GroupDeleteEvent": 9005,  # nip 29
+    "GroupCreateGroup": 9007,  # nip 29
+    "GroupDeleteGroup": 9008,  # nip 29
+    "GroupCreateInvite": 9009,  # nip 29
+    "GroupUpdatePinList": 9010,  # nip 29
+    "GroupJoinRequest": 9021,  # nip 29
+    "GroupLeaveRequest": 9022,  # nip 29
+    # NIP-29 Relay-based Groups - relay-generated state events
+    "GroupMetadata": 39000,  # nip 29
+    "GroupAdmins": 39001,  # nip 29
+    "GroupMembers": 39002,  # nip 29
+    "GroupRoles": 39003,  # nip 29
+    "GroupLivekitParticipants": 39004,  # nip 29
+    "GroupPinnedEvents": 39005,  # nip 29
+    # NIP-51/NIP-29 user group list
+    "GroupList": 10009,  # nip 51, nip 29
     # Channels
     "ChannelCreation": 40,  # nip 28
     "ChannelMetadata": 41,  # nip 28

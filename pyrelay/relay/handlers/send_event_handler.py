@@ -10,12 +10,14 @@ from pyrelay.nostr.event import (
 from pyrelay.nostr.filters import NostrFilter
 from pyrelay.nostr.msgs import NostrCommandResults
 from pyrelay.relay.client_session import ClientSession
+from pyrelay.relay.config import settings
 from pyrelay.relay.nip17 import is_gift_wrap
+from pyrelay.relay.nip29 import GroupError, validate_group_event
 from pyrelay.relay.nip40 import is_expired
 from pyrelay.relay.nip_config import nips_config
+from pyrelay.relay.outbound_relay_client import publish_to_outbound
 from pyrelay.relay.relay_service import EventsRepository
 from pyrelay.relay.replaceable import DUPLICATE, handle_replaceable
-from pyrelay.relay.outbound_relay_client import publish_to_outbound
 from pyrelay.relay.unit_of_work import UnitOfWork
 from pyrelay.relay.vanish import handle_vanish
 
@@ -48,6 +50,19 @@ async def _save_event(repo: EventsRepository, event: NostrEvent) -> NostrCommand
         return NostrCommandResults(
             event_id=event.id, saved=False, message="invalid: event is expired"
         )
+
+    if nips_config.nip_29:
+        try:
+            validate_group_event(
+                event,
+                is_relay_key=bool(
+                    settings.RELAY_PUBKEY and event.pubkey == settings.RELAY_PUBKEY
+                ),
+            )
+        except GroupError as exc:
+            return NostrCommandResults(
+                event_id=event.id, saved=False, message=exc.reason
+            )
 
     if event.kind in (
         EventKind.Auth,

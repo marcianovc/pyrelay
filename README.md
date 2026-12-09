@@ -267,6 +267,7 @@ You can run the tests with the scripts
 | X         | NIP-25 | Reactions                                                    |
 | X         | NIP-26 | Delegated Event Signing                                      |
 | X         | NIP-28 | Public Chat                                                  |
+| V         | NIP-29 | Relay-based Groups                                           |
 | V         | NIP-33 | Parameterized Replaceable Events (addressable, NIP-01)       |
 | X         | NIP-36 | Sensitive Content                                            |
 | V         | NIP-40 | Expiration Timestamp                                         |
