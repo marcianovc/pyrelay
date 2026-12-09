@@ -26,6 +26,9 @@ class NIPConfig(BaseModel):
     # NIP-22: End of Stored Events Notice
     nip_22: bool = False
 
+    # NIP-29: Relay-based Groups
+    nip_29: bool = True
+
     # NIP-33: Addressable events (moved to NIP-01)
     nip_33: bool = True
 
