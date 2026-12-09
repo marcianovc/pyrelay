@@ -14,6 +14,7 @@ from pyrelay.relay.config import settings
 from pyrelay.relay.nip17 import is_gift_wrap
 from pyrelay.relay.nip29 import GroupError, validate_group_event
 from pyrelay.relay.nip40 import is_expired
+from pyrelay.nostr.nip51 import ListError, validate_list_event
 from pyrelay.relay.nip_config import nips_config
 from pyrelay.relay.outbound_relay_client import publish_to_outbound
 from pyrelay.relay.relay_service import EventsRepository
@@ -60,6 +61,14 @@ async def _save_event(repo: EventsRepository, event: NostrEvent) -> NostrCommand
                 ),
             )
         except GroupError as exc:
+            return NostrCommandResults(
+                event_id=event.id, saved=False, message=exc.reason
+            )
+
+    if nips_config.nip_51:
+        try:
+            validate_list_event(event)
+        except ListError as exc:
             return NostrCommandResults(
                 event_id=event.id, saved=False, message=exc.reason
             )

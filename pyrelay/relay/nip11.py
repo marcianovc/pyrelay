@@ -31,6 +31,7 @@ def supported_nips() -> list[int]:
         33: nips_config.nip_33,
         40: nips_config.nip_40,
         42: nips_config.nip_42,
+        51: nips_config.nip_51,
         59: nips_config.nip_17,
         62: nips_config.nip_62,
     }

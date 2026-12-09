@@ -69,6 +69,48 @@ KINDS: dict[str, range | int] = {
     "GroupPinnedEvents": 39005,  # nip 29
     # NIP-51/NIP-29 user group list
     "GroupList": 10009,  # nip 51, nip 29
+    # NIP-51 Lists - standard lists (replaceable, one per user)
+    "MuteList": 10000,  # nip 51
+    "PinnedNotes": 10001,  # nip 51
+    "ReadWriteRelays": 10002,  # nip 51
+    "Bookmarks": 10003,  # nip 51
+    "Communities": 10004,  # nip 51
+    "PublicChats": 10005,  # nip 51
+    "BlockedRelays": 10006,  # nip 51
+    "SearchRelays": 10007,  # nip 51
+    "ProfileBadges": 10008,  # nip 51
+    "RelayFeeds": 10012,  # nip 51
+    "PrivateRelays": 10013,  # nip 51
+    "Interests": 10015,  # nip 51
+    "GitAuthors": 10017,  # nip 51
+    "GitRepositories": 10018,  # nip 51
+    "MediaFollows": 10020,  # nip 51
+    "FavoriteFollowSets": 10021,  # nip 51
+    "SubscribedMuteSets": 10026,  # nip 51
+    "Emojis": 10030,  # nip 51
+    "DMRelays": 10050,  # nip 51
+    "FavoritePodcasts": 10054,  # nip 51
+    "AuthoredPodcasts": 10064,  # nip 51
+    "GoodWikiAuthors": 10101,  # nip 51
+    "GoodWikiRelays": 10102,  # nip 51
+    "SlashCommands": 10992,  # nip 51
+    # NIP-51 Lists - sets (addressable, multiple per user with d tag)
+    "FollowSets": 30000,  # nip 51
+    "RelaySets": 30002,  # nip 51
+    "BookmarkSets": 30003,  # nip 51
+    "CurationSets": 30004,  # nip 51
+    "CurationSetsVideos": 30005,  # nip 51
+    "CurationSetsPictures": 30006,  # nip 51
+    "KindMuteSets": 30007,  # nip 51
+    "BadgeSets": 30008,  # nip 51
+    "InterestSets": 30015,  # nip 51
+    "MuteSets": 30029,  # nip 51
+    "EmojiSets": 30030,  # nip 51
+    "ReleaseArtifactSets": 30063,  # nip 51
+    "AppCurationSets": 30267,  # nip 51
+    "Calendar": 31924,  # nip 51
+    "StarterPacks": 39089,  # nip 51
+    "MediaStarterPacks": 39092,  # nip 51
     # Channels
     "ChannelCreation": 40,  # nip 28
     "ChannelMetadata": 41,  # nip 28

@@ -29,6 +29,9 @@ class NIPConfig(BaseModel):
     # NIP-29: Relay-based Groups
     nip_29: bool = True
 
+    # NIP-51: Lists
+    nip_51: bool = True
+
     # NIP-33: Addressable events (moved to NIP-01)
     nip_33: bool = True
 
