@@ -271,6 +271,7 @@ You can run the tests with the scripts
 | X         | NIP-36 | Sensitive Content                                            |
 | V         | NIP-40 | Expiration Timestamp                                         |
 | V         | NIP-42 | Authentication of clients to relays                          |
+| V         | NIP-44 | Encrypted Payloads (versioned)                               |
 | V         | NIP-59 | Gift Wrap                                                    |
 | V         | NIP-62 | Request to Vanish                                            |
 | V         | NIP-94 | File Metadata                                                |
